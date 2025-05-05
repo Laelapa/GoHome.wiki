@@ -45,4 +45,4 @@ It dictates the port that the server will listen on. It should be a valid port n
 - edit the `EXPOSE` value in the Dockerfile(https://github.com/Laelapa/GoHome/blob/main/Dockerfile#L19)
 
 ### If the value is invalid:
-it falls back to `8080`.
+the program generates an error level log and falls back to `8080`.
