@@ -37,11 +37,12 @@ This configures the logger based on the [zap.NewDevelopmentConfig()](https://pkg
 For any other value the logger defaults to development mode. All user-controlled headers are run through these [sanitization](https://github.com/Laelapa/GoHome/blob/main/logging/helperFunctions.go#L24-L56) functions regardless of the environment.
 
 ## SERVER_PORT
-Pretty self-explanatory, it dictates the port that the server will listen to. **It defaults to `8080`**. Switching it might need some deeper configuration because it will probably throw off several development tools.
+It dictates the port that the server will listen on. It should be a valid port number **without** the preceding colon `:`. **It defaults to `8080`**.
 
 ### If you decide to set a different port you should also:
-- edit the `docker-run` target in the [Makefile](https://github.com/Laelapa/GoHome/blob/main/Makefile#L48-L57) where the port is hard-coded,
+- edit the `docker-run` target in the [Makefile](https://github.com/Laelapa/GoHome/blob/main/Makefile#L48-L57) where it is hard-coded,
 - edit the `templ generate` command in the [Makefile](https://github.com/Laelapa/GoHome/blob/main/Makefile#L34) that configures the autorefreshing templ server for local frontend development.
+- edit the `EXPOSE` value in the Dockerfile(https://github.com/Laelapa/GoHome/blob/main/Dockerfile#L19)
 
 ### If the value is invalid:
-WIP
+it falls back to `8080`.
